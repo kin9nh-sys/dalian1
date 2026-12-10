@@ -21,7 +21,7 @@ nav button[aria-selected="true"]{background:var(--accent);border-color:var(--acc
 .hero{display:block;width:100%;max-width:760px;margin:0 auto;height:auto}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
 main{max-width:760px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
 .card.done{opacity:.55}
 .top{display:flex;align-items:flex-start;gap:10px}
 .top input{width:22px;height:22px;margin-top:3px;accent-color:var(--accent);flex:none}
@@ -54,25 +54,25 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
 [
  {
   "cat": "stay",
-  "desc": "No. 23 Qinjian Street, 중산구(Zhongshan District), 다롄, 랴오닝, 중국",
-  "how": "디디(滴滴)에서 목적지에 위 중국어 주소를 붙여넣어 검색하세요. 호텔 중국어 이름은 아직 확인하지 못해서 주소로 찾는 게 안전해요. 안 잡히면 이 화면을 기사님께 그대로 보여주세요.",
-  "map": "https://www.google.com/maps/search/23+Qinjian+Street,+Zhongshan+District,+Dalian,+Liaoning,+China",
-  "name": "다롄 푸티 호텔",
-  "zh": "辽宁大连中山区勤俭街23号",
+  "desc": "고덕지도 기준 주소:\n• 大连市中山区勤俭街\n• 大连市中山区海军广场街道港湾街20号\n\n위 두 줄 중 아래 줄이 번지까지 있는 전체 주소예요. 숙소 이름은 고덕지도에 '来自其他软件的地点'(다른 앱에서 온 위치)로 표시돼요.",
+  "how": "디디나 고덕지도 목적지에 위 중국어 주소를 붙여넣어 검색하세요. 이름으로는 안 잡힐 수 있으니 주소로 찾는 게 안전해요. 안 잡히면 이 화면을 기사님께 그대로 보여주세요.",
+  "map": "https://www.google.com/maps/search/?api=1&query=38.92236,121.66246",
+  "name": "来自其他软件的地点",
+  "zh": "大连市中山区海军广场街道港湾街20号",
   "id": "stay-00"
  },
  {
   "cat": "stay",
   "name": "공항 → 숙소 (디디)",
   "tag": "도착",
-  "didi": "辽宁大连中山区勤俭街23号",
+  "didi": "大连市中山区海军广场街道港湾街20号",
   "desc": "▶ 공항에서 디디 타는 곳까지\n1) 입국 수속과 짐을 찾고 밖으로 나가요\n2) 23번 게이트에서 직진해요\n3) 표지판을 따라가요\n4) 디디 정류장이 나와요\n\n▶ 디디 목적지\n• 아래 검색어를 복사해서 목적지에 붙여넣으세요\n• 안 잡히면 위 숙소 카드의 중국어 주소를 기사님께 보여주세요",
   "how": "디디는 출발 전에 미리 로그인해 두세요.",
   "id": "stay-01"
  },
  {
   "cat": "spot",
-  "desc": "원형 광장을 둘러싼 근대 건축물이 볼거리. 야경 조명이 예뻐요. 한 바퀴 돌며 건물 사진 찍기.",
+  "desc": "원형 광장을 둘러싼 근대 건축물이 볼거리. 야경 조명이 예뻐요. 한 바퀴 돌며 건물 사진 찍기.\n\n📍 숙소에서 직선 약 1.6km",
   "didi": "中山广场",
   "how": "시내 중심. 지하철/택시 모두 편해요.",
   "name": "중산광장",
@@ -82,7 +82,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
  },
  {
   "cat": "spot",
-  "desc": "아시아 최대급 대형 광장. 바다와 가깝고 탁 트인 풍경. 1월엔 바람이 매서워요.",
+  "desc": "아시아 최대급 대형 광장. 바다와 가깝고 탁 트인 풍경. 1월엔 바람이 매서워요.\n\n📍 숙소에서 직선 약 9.5km",
   "didi": "星海广场",
   "how": "택시 추천. 짧게 보고 근처 카페/식당으로.",
   "name": "성해광장",
@@ -92,7 +92,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
  },
  {
   "cat": "spot",
-  "desc": "옛 주택·빌라 풍경이 남은 거리. 카페 사진 찍기 좋아요.",
+  "desc": "옛 주택·빌라 풍경이 남은 거리. 카페 사진 찍기 좋아요.\n\n📍 숙소에서 직선 약 2.0km",
   "didi": "南山路",
   "how": "카페에서 몸 녹이는 코스로. 도보.",
   "name": "남산로 카페거리",
@@ -102,7 +102,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
  },
  {
   "cat": "spot",
-  "desc": "베네치아풍 수변 상업지구. 겨울엔 곤돌라 체험이 어려울 수 있어요.",
+  "desc": "베네치아풍 수변 상업지구. 겨울엔 곤돌라 체험이 어려울 수 있어요.\n\n📍 숙소에서 직선 약 2.0km",
   "didi": "东方水城",
   "how": "운영 여부는 딩핑에서 확인.",
   "name": "동방수성 ❓",
@@ -112,23 +112,13 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
  },
  {
   "cat": "spot",
-  "desc": "옛 거리 콘셉트의 먹거리·상점가. 구경+간식 위주.",
+  "desc": "옛 거리 콘셉트의 먹거리·상점가. 구경+간식 위주.\n\n📍 숙소에서 직선 약 3.5km (위치 확신 낮음)",
   "didi": "东关街历史文化街区",
   "how": "위치는 지도 앱에서 확인.",
   "name": "동관지에 ❓",
   "tag": "🌙 저녁~밤",
   "zh": "东关街",
   "id": "spot-04"
- },
- {
-  "cat": "spot",
-  "desc": "사허커우구의 대형 상권. 길거리 음식과 쇼핑을 한곳에서.",
-  "didi": "西安路",
-  "how": "지하철 편함. 저녁 식사를 여기서 해결하는 동선.",
-  "name": "서안로 야시장",
-  "tag": "🌙 저녁~밤",
-  "zh": "西安路",
-  "id": "spot-05"
  },
  {
   "cat": "meal",
@@ -312,7 +302,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
  },
  {
   "cat": "shop",
-  "desc": "대련에서 가장 오래되고 유명한 번화가예요. 백년성(百年城), 마이카러(麦凯乐), 신마트(新玛特) 같은 백화점과 쇼핑몰이 몰려 있어요. 携程 후기 기준 대련역에서 걸어서 10분 정도예요.",
+  "desc": "대련에서 가장 오래되고 유명한 번화가예요. 백년성(百年城), 마이카러(麦凯乐), 신마트(新玛特) 같은 백화점과 쇼핑몰이 몰려 있어요. 携程 후기 기준 대련역에서 걸어서 10분 정도예요.\n\n📍 숙소에서 직선 약 1.4km",
   "didi": "青泥洼桥",
   "how": "디디 검색어를 붙여넣어 도착지로 지정하세요. 상권이 넓어서 가려는 백화점 이름으로 다시 찾으면 더 정확해요. 저녁에도 사람이 많아요.",
   "name": "청니와교 상권",
@@ -321,7 +311,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
  },
  {
   "cat": "shop",
-  "desc": "2016년 9월에 문을 연 대형 고급 쇼핑몰이에요. 280개 이상 매장이 입점했다고 소개돼요.",
+  "desc": "2016년 9월에 문을 연 대형 고급 쇼핑몰이에요. 280개 이상 매장이 입점했다고 소개돼요.\n\n📍 숙소에서 직선 약 4.9km",
   "didi": "大连恒隆广场",
   "how": "디디 검색어를 붙여넣어 지정하세요. 같은 이름의 다른 도시 지점이 안 나오게 '大连'을 꼭 붙이세요.",
   "name": "대련 헝룽광장",
@@ -330,7 +320,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
  },
  {
   "cat": "shop",
-  "desc": "인민로(人民路) 일대에 있는 쇼핑 장소로 소개되는 곳들이에요. 우의상성은 백화점, 시대광장은 쇼핑센터예요.",
+  "desc": "인민로(人民路) 일대에 있는 쇼핑 장소로 소개되는 곳들이에요. 우의상성은 백화점, 시대광장은 쇼핑센터예요.\n\n📍 숙소에서 직선: 시대광장 약 1.1km, 우의상성 약 1.5km",
   "didi": "大连友谊商城",
   "how": "각각 따로 검색하세요. 시대광장은 '大连时代广场'으로 검색하고, 지점과 영업시간은 딩핑에서 확인하세요.",
   "name": "우의상성 · 시대광장",
@@ -339,7 +329,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
  },
  {
   "cat": "shop",
-  "desc": "대련 쇼핑센터 순위에서 1위로 소개된 대형 쇼핑센터예요. 국내외 브랜드 300여 개가 입점했다고 해요.",
+  "desc": "대련 쇼핑센터 순위에서 1위로 소개된 대형 쇼핑센터예요. 국내외 브랜드 300여 개가 입점했다고 해요.\n\n📍 숙소에서 직선 약 6.6km",
   "didi": "大连罗斯福广场",
   "how": "디디 검색어를 붙여넣어 지정하세요. 정확한 위치는 지도 앱에서 확인하세요.",
   "name": "루스벨트광장",
@@ -348,12 +338,23 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
  },
  {
   "cat": "shop",
-  "desc": "중고급 쇼핑센터로 소개돼요. 상업 면적이 약 13만㎡ 규모예요.",
-  "didi": "大连柏威年",
-  "how": "디디 검색어를 붙여넣어 지정하세요. 정확한 위치와 영업시간은 딩핑에서 확인하세요.",
-  "name": "바이웨이니엔",
-  "zh": "大连柏威年购物中心",
-  "id": "shop-04"
+  "desc": "말레이시아 파빌리온 그룹이 중국에 처음 투자한 중고급 쇼핑몰이에요. 상업 면적 약 13만㎡에 지상 5층·지하 1층 규모이고, 경량 럭셔리와 트렌드 브랜드 중심으로 소개돼요.\n\n▶ 주요 매장 (소개 자료 기준)\n• lululemon\n• Manner Coffee\n• ANITA.N\n• 枕水江南\n• BUKA\n• KINGBABY\n• L肖像\n\n▶ 검색어\n• 지도/디디: 大连柏威年购物中心\n• 딩핑/샤오홍슈: 大连柏威年 / Pavilion 大连\n• 매장 찾기: 브랜드명 + 柏威年 (예: lululemon 大连柏威年)\n\n📍 숙소에서 직선 약 2.8km",
+  "didi": "大连柏威年购物中心",
+  "how": "디디 검색어를 복사해서 도착지로 지정하세요. 자료마다 주소가 달라요(大公街9-6号 또는 中山路129号). 지도 앱에서 柏威年으로 먼저 위치를 확인하세요. 층별 매장 배치와 영업시간, 현재 입점 여부는 확인하지 못했어요. 딩핑에서 확인하세요.",
+  "name": "파빌리온 몰 (Pavilion)",
+  "zh": "柏威年 · 大连柏威年购物中心",
+  "id": "shop-04",
+  "tag": "Pavilion"
+ },
+ {
+  "cat": "shop",
+  "id": "shop-05",
+  "name": "서안로 야시장",
+  "tag": "🌙 저녁~밤",
+  "zh": "西安路",
+  "didi": "西安路",
+  "desc": "사허커우구의 대형 상권. 길거리 음식과 쇼핑을 한곳에서 해결할 수 있어요. 대형 쇼핑센터 중앙대도(中央大道)가 있고, 지하철 1·2호선이 만나는 곳 근처예요.\n\n▶ 속눈썹 따거\n서안로에서 찾아가는 곳이에요. 정확한 가게 이름·메뉴·가격·영업시간은 검색으로 확인하지 못했어요.\n\n▶ 찾아가는 꿀팁\n고덕지도에서 `名创优品(辽宁大连中央大道店)` 같은 미니소 매장을 먼저 검색해 찾아가는 방식이에요.\n\n📍 숙소에서 직선 약 6.7km (서안로 상권 중심 기준)",
+  "how": "지하철 편함. 저녁 식사를 여기서 해결하는 동선. 고덕지도에서 名创优品(辽宁大连中央大道店)을 먼저 검색해 그 앞까지 가세요. 그다음 속눈썹 따거를 찾으면 돼요."
  },
  {
   "cat": "souv",
@@ -381,6 +382,15 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
   "zh": "名创优品 MINISO",
   "id": "souv-05",
   "sub": "가게(장소)"
+ },
+ {
+  "id": "souv-07",
+  "cat": "souv",
+  "sub": "가게(장소)",
+  "name": "하오샹라이",
+  "zh": "好想来",
+  "desc": "무게를 달아 파는 대용량 할인 과자 가게(量贩零食) 체인이에요. 과자, 젤리, 견과, 음료 등을 저렴하게 팔고, 중국 내 매장 수가 1만 5천 개를 넘는다고 알려져 있어요. 기념품용 과자를 한꺼번에 사기 좋아요.",
+  "how": "지도에서 '好想来 大连'을 검색해 숙소와 가까운 매장을 찾으세요. 대련 매장 위치와 영업시간은 확인하지 못했어요. 무게로 계산하는 매장이라 최근 일부 지역에서 저울 오차 논란이 있었어요. 계산할 때 화면의 중량과 금액을 확인하고 영수증을 챙기세요."
  },
  {
   "cat": "souv",
@@ -558,6 +568,12 @@ footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--sub);font
   "desc": "인기 식당은 딩핑 번호표(取号)를 미리 받아두세요.",
   "name": "웨이팅",
   "id": "tips-04"
+ },
+ {
+  "id": "tips-05",
+  "cat": "tips",
+  "name": "숙소 거리 안내",
+  "desc": "각 장소의 '숙소에서 직선 거리'는 숙소 주소(港湾街20号)의 구글 지도 좌표에서 잰 대략값이에요. 실제 도보·택시 경로는 더 길 수 있으니 고덕지도로 확인하세요."
  }
 ]
 </script>
