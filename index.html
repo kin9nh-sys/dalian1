@@ -78,8 +78,7 @@ nav button[aria-selected="true"]{background:var(--accent);border-color:var(--bro
 footer{color:var(--brown);font-weight:600}
 
 /* ===== HERO ===== */
-.hero2{position:relative;max-width:732px;margin:18px auto 6px;padding:26px 16px 22px;text-align:center;background:repeating-linear-gradient(90deg,#fff 0 18px,#fff0a8 18px 36px);border:3px solid var(--brown);border-radius:22px;box-shadow:6px 6px 0 var(--accent);overflow:hidden}
-.hero2::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,#ff7a00 0 24px,#0b5d3b 24px 48px);border-bottom:3px solid var(--brown)}
+.hero2{position:relative;max-width:732px;margin:18px auto 6px;padding:26px 16px 22px;text-align:center;border-radius:22px;overflow:hidden}
 .hero2 .date{display:inline-block;margin-top:8px;background:#fff;border:2.5px solid var(--brown);border-radius:999px;padding:1px 14px;font-weight:900;color:var(--brown);transform:rotate(-3deg);box-shadow:2px 2px 0 var(--brown)}
 .hero2 h1.ttl{margin:10px 0 0;font-size:clamp(46px,14vw,78px);line-height:1.05;font-weight:900;letter-spacing:-.03em;text-shadow:none;color:var(--brown)}
 .hero2 h1.ttl::after{content:none}
@@ -102,11 +101,11 @@ header.note p{margin-top:10px}
 .hero2 .go{background:none;border:none;box-shadow:none;padding:0;border-radius:0;color:var(--accent);font-size:clamp(24px,7vw,34px);text-shadow:2px 2px 0 var(--yel);transform:rotate(-1.5deg)}
 
 /* hero v3: no stripes, yellow 대련 */
-.hero2{background:#fff}
+.hero2{background:none;overflow:visible}
 .hero2 .wm{color:#fff0a8;-webkit-text-stroke:2px #ffd84d;paint-order:stroke fill}
 
 /* hero v4: English watermark tilted downward */
-.hero2 .wm{font-family:"Arial Black","Helvetica Neue",Impact,Arial,sans-serif;font-size:clamp(84px,31vw,175px);letter-spacing:-.02em;transform:translate(-50%,-50%) rotate(9deg)}
+.hero2 .wm{font-family:"Arial Black","Helvetica Neue",Impact,Arial,sans-serif;font-size:clamp(60px,22vw,150px);letter-spacing:-.02em;transform:translate(-50%,-50%) rotate(9deg)}
 
 /* hero v5: plain nights text + small date */
 .hero2 h1.ttl{margin-top:14px}
