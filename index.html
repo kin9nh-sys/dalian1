@@ -839,7 +839,7 @@ spots.forEach(function(it,n){add(it,String(n+1),"spot",26,it.didi||(/[\u3400-\u9
 map.fitBounds(all,{padding:[28,28]})}
 function render(){tabs();var L=document.getElementById("list");if(curMap){try{curMap.remove()}catch(e){}curMap=null}L.textContent="";if(cur==="trans"){renderTrans(L);return}
 var rows=items.filter(function(i){return i.cat===cur});
-if(cur==="stay"||cur==="spot")L.appendChild(mapBlock());
+if(cur==="spot")L.appendChild(mapBlock());
 if(!NOCHK[cur]){var d=rows.filter(function(r){return saved[r.id]}).length;var bar=el("div","bar","완료 "+d+" / "+rows.length);var tt=el("span","","");tt.id="tot";bar.appendChild(tt);L.appendChild(bar);var gd=el("div","grand","");gd.id="grand";L.appendChild(gd)}
 var ls=null;rows.forEach(function(r){if(r.sub&&r.sub!==ls){L.appendChild(el("h2","sub",r.sub))}ls=r.sub||null;L.appendChild(card(r))});updTotal()}
 render();
