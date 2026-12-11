@@ -781,5 +781,30 @@ var ls=null;rows.forEach(function(r){if(r.sub&&r.sub!==ls){L.appendChild(el("h2"
 render();
 })();
 </script>
+<script>
+(function(){
+var KEYS=["dl-done2","dl-cost","dl-trans"];
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+var f=document.querySelector("footer");if(!f)return;
+var box=document.createElement("div");box.style.cssText="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)";
+function b(t){var x=document.createElement("button");x.className="btn";x.textContent=t;x.style.marginRight="6px";return x}
+var h=document.createElement("div");h.textContent="내 기록 백업 (체크·비용)";h.style.cssText="font-weight:700;margin-bottom:4px";
+var p=document.createElement("div");p.textContent="기록은 이 기기의 브라우저에만 저장돼요. 시크릿 모드, 카톡·인스타 안의 브라우저, 사이트 데이터 삭제를 하면 사라질 수 있어요. 가끔 백업을 복사해서 카톡 나에게 보내기나 메모에 붙여 두세요.";p.style.cssText="margin-bottom:8px;line-height:1.5";
+var b1=b("백업 복사"),b2=b("백업 불러오기");
+var msg=document.createElement("div");msg.style.cssText="margin-top:8px;color:var(--accent);min-height:18px";
+var ta=document.createElement("textarea");ta.placeholder="복사해 둔 백업을 여기에 붙여넣으세요";ta.style.cssText="display:none;width:100%;min-height:90px;margin-top:8px;font:inherit;font-size:12px;padding:8px;border:1px solid var(--line);border-radius:8px";
+var ok=b("적용");ok.style.display="none";ok.style.marginTop="6px";
+function say(t){msg.textContent=t}
+b1.onclick=function(){var d={};KEYS.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null)d[k]=v}catch(e){}});
+var t=JSON.stringify({dalian:1,d:d});
+function fb(){ta.style.display="block";ta.value=t;ta.select();var r=false;try{r=document.execCommand("copy")}catch(e){}say(r?"복사했어요. 메모나 카톡에 붙여 두세요.":"아래 글을 길게 눌러 직접 복사하세요.")}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){say("복사했어요. 메모나 카톡에 붙여 두세요.")},fb)}else fb()};
+b2.onclick=function(){ta.style.display="block";ok.style.display="inline-block";ta.value="";ta.focus();say("")};
+ok.onclick=function(){try{var o=JSON.parse(ta.value.trim());if(!o||!o.dalian||!o.d)throw 0;
+KEYS.forEach(function(k){if(typeof o.d[k]==="string")localStorage.setItem(k,o.d[k])});say("불러왔어요. 새로고침해요…");setTimeout(function(){location.reload()},700)}catch(e){say("백업 형식이 맞지 않아요. 복사한 글 전체를 붙여넣으세요.")}};
+box.appendChild(h);box.appendChild(p);box.appendChild(b1);box.appendChild(b2);box.appendChild(msg);box.appendChild(ta);box.appendChild(ok);
+f.appendChild(box);
+})();
+</script>
 </body>
 </html>
