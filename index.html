@@ -132,7 +132,25 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
 .cost select,.cost input.memo{font:inherit;font-size:16px;font-weight:800;color:var(--brown);border:2.5px solid var(--brown);border-radius:10px;padding:5px 8px;background:#fff}
 .cost input.memo{flex:1 1 100%;width:100%}
 .grand{font-weight:900;color:var(--accent);margin:-2px 0 14px;font-size:14px}
+.mapwrap{margin-bottom:14px}
+.mapbox{height:320px;border:1px solid var(--line);border-radius:10px;position:relative;z-index:0;isolation:isolate;overflow:hidden;background:#eef2f3}
+.mapfail{display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px;padding:16px;text-align:center}
+.maplegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.maplegend button{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.mapnote{margin-top:6px;font-size:12px;color:var(--sub);line-height:1.5}
+.pin{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.pin.hotel{background:#c2185b;font-size:17px}
+.pin.spot{background:#1565c0;font-size:13px}
+.fx{max-width:760px;margin:0 auto;padding:6px 14px 10px}
+.fxbox{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fxrow{display:flex;align-items:center;gap:8px;font-size:18px}
+.fxrow input{width:42%;min-width:90px;font:inherit;font-size:18px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.fxrow b{font-size:20px;color:var(--accent);overflow-wrap:anywhere}
+.fxsub{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--sub)}
+.fxsub .btn{padding:3px 9px;font-size:12px}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 </head>
 <body>
 <section class="hero2" aria-label="보희와 나현의 대련 여행">
@@ -143,6 +161,8 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
 
 </section>
 <header class="note"><p>1/16~19 · 3박 4일 · 체크하면 흐려져요 (이 기기에 저장)</p></header>
+<div class="fx" id="fx"><div class="fxbox"><div class="fxrow"><span>¥</span><input id="fxin" type="number" inputmode="decimal" min="0" placeholder="위안" aria-label="위안 금액"><span>=</span><b id="fxout">₩ 0</b></div>
+<div class="fxsub"><span id="fxrate">환율을 불러오는 중…</span><button class="btn" id="fxrefresh" type="button">새로고침</button><button class="btn" id="fxedit" type="button">환율 직접 입력</button></div></div></div>
 <nav><div role="tablist" id="tabs"></div></nav>
 <main><div id="list"></div></main>
 <footer>❓ 표시는 정확한 정보가 불확실한 항목이에요.</footer>
@@ -158,7 +178,11 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "name": "다롄 푸티 호텔 (璞堤酒店)",
   "zh": "辽宁大连中山区勤俭街23号",
   "id": "stay-00",
-  "q": "璞堤酒店"
+  "q": "璞堤酒店",
+  "ll": [
+   38.92236,
+   121.66246
+  ]
  },
  {
   "cat": "stay",
@@ -177,7 +201,11 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "name": "중산광장",
   "tag": "🌙 밤",
   "zh": "中山广场",
-  "id": "spot-00"
+  "id": "spot-00",
+  "ll": [
+   38.919,
+   121.645
+  ]
  },
  {
   "cat": "spot",
@@ -187,7 +215,11 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "name": "성해광장",
   "tag": "🌅 낮~해질녘",
   "zh": "星海广场",
-  "id": "spot-01"
+  "id": "spot-01",
+  "ll": [
+   38.88,
+   121.584
+  ]
  },
  {
   "cat": "spot",
@@ -197,7 +229,11 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "name": "남산로 카페거리",
   "tag": "☀️ 낮",
   "zh": "南山路",
-  "id": "spot-02"
+  "id": "spot-02",
+  "ll": [
+   38.909,
+   121.639
+  ]
  },
  {
   "cat": "spot",
@@ -207,7 +243,11 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "name": "동방수성 ❓",
   "tag": "🌙 밤",
   "zh": "东方水城",
-  "id": "spot-03"
+  "id": "spot-03",
+  "ll": [
+   38.93,
+   121.66
+  ]
  },
  {
   "cat": "spot",
@@ -217,7 +257,11 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "name": "동관지에 ❓",
   "tag": "🌙 저녁~밤",
   "zh": "东关街",
-  "id": "spot-04"
+  "id": "spot-04",
+  "ll": [
+   38.925,
+   121.629
+  ]
  },
  {
   "cat": "meal",
@@ -776,8 +820,27 @@ add.onclick=function(){var v=parseFloat(amt.value);if(!(v>0)){toast("금액을 �
 [memo,amt,sel,add].forEach(function(x){row.appendChild(x)});f.appendChild(row);L.appendChild(f);
 trans.forEach(function(e,k){var c=el("div","card");var t=el("div","top");var nm=el("div");nm.appendChild(el("div","name",e.n||"교통비"));nm.appendChild(el("div","zh",(e.c==="KRW"?"₩ ":"¥ ")+fmt(parseFloat(e.v)||0)));t.appendChild(nm);var del=el("button","btn","삭제");del.style.marginLeft="auto";del.onclick=function(){trans.splice(k,1);saveTrans();render()};t.appendChild(del);c.appendChild(t);L.appendChild(c)});
 updTotal()}
-function render(){tabs();var L=document.getElementById("list");L.textContent="";if(cur==="trans"){renderTrans(L);return}
+var curMap=null;
+function mapBlock(){var wrap=el("div","mapwrap");var box=el("div","mapbox");wrap.appendChild(box);var leg=el("div","maplegend");wrap.appendChild(leg);
+wrap.appendChild(el("div","mapnote","핀 위치는 대략적이에요. 정확한 위치는 카드의 고덕지도 버튼으로 확인하세요. 지도 화면을 캡처해 두면 인터넷이 없을 때도 볼 수 있어요."));
+setTimeout(function(){drawMap(box,leg)},0);return wrap}
+function drawMap(box,leg){if(!window.L){box.className+=" mapfail";box.textContent="지도를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침하세요.";return}
+var hotel=items.filter(function(i){return i.id==="stay-00"&&i.ll})[0];
+var spots=items.filter(function(i){return i.cat==="spot"&&i.ll});
+if(!hotel&&!spots.length)return;
+var map=L.map(box,{scrollWheelZoom:false});curMap=map;
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
+var all=[],mk={};
+function pop(it,kw,city){var d=document.createElement("div");var b=document.createElement("b");b.textContent=it.name;d.appendChild(b);d.appendChild(document.createElement("br"));
+var a=document.createElement("a");a.href=amap(kw,city);a.target="_blank";a.rel="noopener";a.textContent="고덕지도로 열기";d.appendChild(a);return d}
+function add(it,label,cls,size,kw){var m=L.marker(it.ll,{icon:L.divIcon({className:"pin "+cls,html:label,iconSize:[size,size],iconAnchor:[size/2,size/2]})}).addTo(map);m.bindPopup(pop(it,kw,"大连"));mk[it.id]=m;all.push(it.ll);
+var bt=el("button","",(cls==="hotel"?"🏨 ":label+" ")+it.name.replace(/\s*\(.*?\)/,""));bt.onclick=function(){map.setView(it.ll,Math.max(map.getZoom(),14));m.openPopup()};leg.appendChild(bt)}
+if(hotel)add(hotel,"🏨","hotel",34,hotel.q||hotel.zh);
+spots.forEach(function(it,n){add(it,String(n+1),"spot",26,it.didi||(/[\u3400-\u9fff]+/.exec(it.zh||"")||[it.name])[0])});
+map.fitBounds(all,{padding:[28,28]})}
+function render(){tabs();var L=document.getElementById("list");if(curMap){try{curMap.remove()}catch(e){}curMap=null}L.textContent="";if(cur==="trans"){renderTrans(L);return}
 var rows=items.filter(function(i){return i.cat===cur});
+if(cur==="stay"||cur==="spot")L.appendChild(mapBlock());
 if(!NOCHK[cur]){var d=rows.filter(function(r){return saved[r.id]}).length;var bar=el("div","bar","완료 "+d+" / "+rows.length);var tt=el("span","","");tt.id="tot";bar.appendChild(tt);L.appendChild(bar);var gd=el("div","grand","");gd.id="grand";L.appendChild(gd)}
 var ls=null;rows.forEach(function(r){if(r.sub&&r.sub!==ls){L.appendChild(el("h2","sub",r.sub))}ls=r.sub||null;L.appendChild(card(r))});updTotal()}
 render();
@@ -806,6 +869,27 @@ ok.onclick=function(){try{var o=JSON.parse(ta.value.trim());if(!o||!o.dalian||!o
 KEYS.forEach(function(k){if(typeof o.d[k]==="string")localStorage.setItem(k,o.d[k])});say("불러왔어요. 새로고침해요…");setTimeout(function(){location.reload()},700)}catch(e){say("백업 형식이 맞지 않아요. 복사한 글 전체를 붙여넣으세요.")}};
 box.appendChild(h);box.appendChild(p);box.appendChild(b1);box.appendChild(b2);box.appendChild(msg);box.appendChild(ta);box.appendChild(ok);
 f.appendChild(box);
+})();
+</script>
+<script>
+(function(){
+var KEY="dl-fx",rate=200,info="저장된 값이 없어 기본값이에요. 새로고침을 눌러 보세요",manual=false;
+var inp=document.getElementById("fxin"),out=document.getElementById("fxout"),rt=document.getElementById("fxrate");
+if(!inp)return;
+try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.rate>50&&sv.rate<500){rate=sv.rate;manual=!!sv.manual;info=(manual?"직접 입력한 환율":"저장된 환율")+(sv.date?" · "+sv.date+" 기준":"")}}catch(e){}
+function fmt(n){return Math.round(n).toLocaleString("ko-KR")}
+function calc(){var v=parseFloat(inp.value);out.textContent="₩ "+(isFinite(v)&&v>0?fmt(v*rate):"0")}
+function show(){rt.textContent="1위안 = "+rate.toFixed(1)+"원 · "+info+" · 실제 환전·카드는 수수료로 달라져요";calc()}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify({rate:rate,date:d||"",manual:manual}))}catch(e){}}
+function get(u){var c=new AbortController(),t=setTimeout(function(){c.abort()},6000);return fetch(u,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()})}
+var SRC=[["https://open.er-api.com/v6/latest/CNY",function(j){return{r:j.rates.KRW,d:new Date(j.time_last_update_unix*1000).toISOString().slice(0,10)}}],
+["https://api.frankfurter.dev/v1/latest?base=CNY&symbols=KRW",function(j){return{r:j.rates.KRW,d:j.date}}]];
+function load(n){n=n||0;if(n>=SRC.length){info="최신 환율을 못 불러왔어요. 저장값을 쓰고 있어요";show();return}
+get(SRC[n][0]).then(function(j){var x=SRC[n][1](j);if(!(x.r>50&&x.r<500))throw 0;rate=x.r;manual=false;info=x.d+" 기준(자동)";save(x.d);show()}).catch(function(){load(n+1)})}
+inp.oninput=calc;
+document.getElementById("fxrefresh").onclick=function(){manual=false;info="불러오는 중…";show();load(0)};
+document.getElementById("fxedit").onclick=function(){var v=prompt("1위안은 몇 원인가요?",rate.toFixed(1));if(v===null)return;v=parseFloat(String(v).replace(/,/g,""));if(!(v>50&&v<500)){alert("50~500 사이 숫자로 입력해 주세요.");return}rate=v;manual=true;info="직접 입력한 환율";save(new Date().toISOString().slice(0,10));show()};
+show();if(!manual)load(0);
 })();
 </script>
 </body>
