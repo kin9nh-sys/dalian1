@@ -102,6 +102,15 @@ header.note p{margin-top:10px}
 
 /* hero v3: no stripes, yellow 대련 */
 .hero2{background:none;overflow:visible}
+.tw textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);resize:vertical;margin-top:10px}
+.twtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.twout{margin-top:12px;font-size:24px;font-weight:800;color:var(--ink);word-break:break-word}
+.twpy{font-size:14px;color:var(--sub);margin-top:2px}
+.twst{font-size:13px;color:var(--sub);margin-top:6px}
+.twbig{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--ink)}
+.twbigt{font-size:clamp(36px,12vw,72px);font-weight:900;line-height:1.3;word-break:break-word}
+.twbigp{font-size:20px;color:var(--sub);margin-top:12px}
+.twbigx{position:absolute;bottom:24px;font-size:13px;color:var(--sub)}
 .hero2 .wm{color:#fff0a8;-webkit-text-stroke:2px #ffd84d;paint-order:stroke fill}
 
 /* hero v4: English watermark tilted downward */
@@ -170,33 +179,6 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
 <!-- 내용을 고치려면 아래 DATA 부분의 글만 수정하세요. 항목 형식: id, cat, name, zh, desc, how, didi(선택), tag(선택), map(선택) -->
 <script type="application/json" id="data">
 [
- {
-  "cat": "prep",
-  "sub": "기본 문구",
-  "name": "안녕하세요",
-  "zh": "你好",
-  "desc": "발음: 니하오 (nǐ hǎo)",
-  "how": "가게나 식당에 들어갈 때 먼저 건네는 인사예요.",
-  "id": "prep-00"
- },
- {
-  "cat": "prep",
-  "sub": "기본 문구",
-  "name": "감사합니다",
-  "zh": "谢谢",
-  "desc": "발음: 시에시에 (xièxie)",
-  "how": "물건을 받거나 도움을 받았을 때 써요.",
-  "id": "prep-01"
- },
- {
-  "cat": "prep",
-  "sub": "기본 문구",
-  "name": "얼마예요?",
-  "zh": "多少钱？",
-  "desc": "발음: 뚸샤오 치엔 (duōshao qián)",
-  "how": "물건이나 음식을 가리키며 이거(这个)와 같이 말하면 돼요. 예: 这个多少钱？(쩌거 뚸샤오 치엔)",
-  "id": "prep-07"
- },
  {
   "cat": "prep",
   "sub": "가리키기",
@@ -937,9 +919,24 @@ var bt=el("button","",(cls==="hotel"?"🏨 ":label+" ")+it.name.replace(/\s*\(.*
 if(hotel)add(hotel,"🏨","hotel",34,hotel.q||hotel.zh);
 spots.forEach(function(it,n){add(it,String(n+1),"spot",26,it.didi||(/[\u3400-\u9fff]+/.exec(it.zh||"")||[it.name])[0])});
 map.fitBounds(all,{padding:[28,28]})}
+function gj(u){var c=new AbortController(),t=setTimeout(function(){c.abort()},7000);return fetch(u,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()})}
+function tr(q,f,t){return gj("https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&dt=rm&sl="+f+"&tl="+t+"&q="+encodeURIComponent(q)).then(function(j){var o="",py="";(j[0]||[]).forEach(function(e){if(e[0])o+=e[0];else if(typeof e[2]==="string"&&e[2])py=e[2]});if(!o)throw 0;return{t:o,p:t==="zh-CN"?py:""}}).catch(function(){return gj("https://api.mymemory.translated.net/get?q="+encodeURIComponent(q)+"&langpair="+f+"|"+t).then(function(j){var o=j&&j.responseData&&j.responseData.translatedText;if(!o||(j.responseStatus&&Number(j.responseStatus)!==200))throw 0;return{t:o,p:""}})})}
+function transWidget(){var w=el("div","card tw");var dir=0,seq=0,timer=null;
+var top=el("div","twtop");var lab=el("b","","한국어 → 中文");var sw=el("button","btn","⇄ 바꾸기");top.appendChild(lab);top.appendChild(sw);w.appendChild(top);
+var ta=document.createElement("textarea");ta.rows=2;ta.maxLength=200;ta.placeholder="번역할 말을 입력하세요";ta.setAttribute("aria-label","번역할 문장");w.appendChild(ta);
+var out=el("div","twout","");var py=el("div","twpy","");var st=el("div","twst","입력하면 바로 번역돼요");w.appendChild(out);w.appendChild(py);w.appendChild(st);
+var acts=el("div","acts");var cp=el("button","btn pri","복사");var big=el("button","btn","크게 보기");acts.appendChild(cp);acts.appendChild(big);w.appendChild(acts);
+function run(){clearTimeout(timer);var q=ta.value.trim();var n=++seq;if(!q){out.textContent="";py.textContent="";st.textContent="입력하면 바로 번역돼요";return}
+st.textContent="번역 중…";tr(q,dir?"zh-CN":"ko",dir?"ko":"zh-CN").then(function(r){if(n!==seq)return;out.textContent=r.t;py.textContent=r.p;st.textContent=""}).catch(function(){if(n!==seq)return;st.textContent="번역하지 못했어요. 인터넷 연결을 확인해 주세요."})}
+ta.oninput=function(){clearTimeout(timer);timer=setTimeout(run,600)};
+sw.onclick=function(){var prev=out.textContent;dir=dir?0:1;lab.textContent=dir?"中文 → 한국어":"한국어 → 中文";if(prev)ta.value=prev;out.textContent="";py.textContent="";run()};
+cp.onclick=function(){if(out.textContent)copy(out.textContent);else toast("먼저 번역해 주세요")};
+big.onclick=function(){var t=out.textContent;if(!t){toast("먼저 번역해 주세요");return}var o=el("div","twbig");o.appendChild(el("div","twbigt",t));if(py.textContent)o.appendChild(el("div","twbigp",py.textContent));o.appendChild(el("div","twbigx","화면을 누르면 닫혀요"));o.onclick=function(){o.remove()};document.body.appendChild(o)};
+return w}
 function render(){tabs();var L=document.getElementById("list");if(curMap){try{curMap.remove()}catch(e){}curMap=null}L.textContent="";if(cur==="trans"){renderTrans(L);return}
 var rows=items.filter(function(i){return i.cat===cur});
 if(cur==="spot")L.appendChild(mapBlock());
+if(cur==="prep"){L.appendChild(el("h2","sub","번역기"));L.appendChild(transWidget())}
 if(!NOCHK[cur]){var d=rows.filter(function(r){return saved[r.id]}).length;var bar=el("div","bar","완료 "+d+" / "+rows.length);var tt=el("span","","");tt.id="tot";bar.appendChild(tt);L.appendChild(bar);var gd=el("div","grand","");gd.id="grand";L.appendChild(gd)}
 var ls=null;rows.forEach(function(r){if(r.sub&&r.sub!==ls){L.appendChild(el("h2","sub",r.sub))}ls=r.sub||null;L.appendChild(card(r))});updTotal()}
 render();
