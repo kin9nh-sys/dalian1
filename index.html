@@ -173,6 +173,8 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
 .more{margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .more summary{cursor:pointer;padding:7px 10px;font-size:13px;font-weight:700;color:var(--atx)}
 .more .mi{padding:6px 10px;font-size:14px;border-top:1px solid var(--line);line-height:1.5}
+
+.spk{margin-left:8px;padding:0 9px;font-size:13px;vertical-align:middle}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -1098,7 +1100,10 @@ function upd(){costs[it.id]={v:inp.value,c:cs.value};saveCost();updTotal()}
 inp.oninput=upd;cs.onchange=upd;cr.appendChild(inp);cr.appendChild(cs);c.appendChild(cr)}
 return c}
 var OPEN={};
-function card(it){var c=cardFull(it);var kids=Array.prototype.slice.call(c.children);if(kids.length<2)return c;var bd=el("div","cbody");kids.slice(1).forEach(function(k){bd.appendChild(k)});var tg=el("button","btn tg","");tg.type="button";function sync(){var o=!!OPEN[it.id];c.classList.toggle("open",o);tg.textContent=o?"접기 ▴":"더보기 ▾";tg.setAttribute("aria-expanded",o?"true":"false")}tg.onclick=function(){OPEN[it.id]=!OPEN[it.id];sync()};sync();c.appendChild(tg);c.appendChild(bd);return c}
+function speak(txt,lang){try{var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast("이 브라우저는 음성 재생을 지원하지 않아요");return}ss.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=0.8;var vs=ss.getVoices()||[];var p=lang.toLowerCase();var v=vs.filter(function(x){return x.lang&&x.lang.replace("_","-").toLowerCase()===p})[0]||vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(p.slice(0,2))===0})[0];if(v)u.voice=v;else if(vs.length)toast("이 기기에 해당 언어 음성이 없어요. 기기의 음성 설정을 확인하세요");ss.speak(u)}catch(e){toast("음성 재생에 실패했어요")}}
+window.__speak=speak;
+function addSpk(c,it){var z=c.querySelector(".zh");var t=(it.zh||"").match(/[\u3400-\u9fff]+/g);if(!z||!t)return;var txt=t.join(", ");var b=el("button","btn spk","🔊");b.type="button";b.setAttribute("aria-label","중국어로 듣기");b.onclick=function(e){e.stopPropagation();speak(txt,"zh-CN")};z.appendChild(b)}
+function card(it){var c=cardFull(it);addSpk(c,it);var kids=Array.prototype.slice.call(c.children);if(kids.length<2)return c;var bd=el("div","cbody");kids.slice(1).forEach(function(k){bd.appendChild(k)});var tg=el("button","btn tg","");tg.type="button";function sync(){var o=!!OPEN[it.id];c.classList.toggle("open",o);tg.textContent=o?"접기 ▴":"더보기 ▾";tg.setAttribute("aria-expanded",o?"true":"false")}tg.onclick=function(){OPEN[it.id]=!OPEN[it.id];sync()};sync();c.appendChild(tg);c.appendChild(bd);return c}
 function renderTrans(L){var bar=el("div","bar","택시·교통비 기록");var tt=el("span","","");tt.id="tot";bar.appendChild(tt);L.appendChild(bar);var gd=el("div","grand","");gd.id="grand";L.appendChild(gd);
 var f=el("div","card");f.appendChild(el("div","name","새 교통비 추가"));var row=el("div","cost");
 var memo=document.createElement("input");memo.type="text";memo.className="memo";memo.placeholder="메모 (예: 공항→호텔 택시)";memo.setAttribute("aria-label","메모");
@@ -1136,7 +1141,7 @@ function transWidget(){var w=el("div","card tw");var dir=0,seq=0,timer=null;
 var top=el("div","twtop");var lab=el("b","","한국어 → 中文");var sw=el("button","btn","⇄ 바꾸기");top.appendChild(lab);top.appendChild(sw);w.appendChild(top);
 var ta=document.createElement("textarea");ta.rows=2;ta.maxLength=200;ta.placeholder="번역할 말을 입력하세요";ta.setAttribute("aria-label","번역할 문장");w.appendChild(ta);
 var out=el("div","twout","");var ko=el("div","twko","");var py=el("div","twpy","");var st=el("div","twst","입력하면 바로 번역돼요");w.appendChild(out);w.appendChild(ko);w.appendChild(py);w.appendChild(st);
-var acts=el("div","acts");var cp=el("button","btn pri","복사");var big=el("button","btn","크게 보기");acts.appendChild(cp);acts.appendChild(big);w.appendChild(acts);
+var acts=el("div","acts");var cp=el("button","btn pri","복사");var big=el("button","btn","크게 보기");var sp=el("button","btn","🔊 듣기");sp.type="button";sp.onclick=function(){var t=out.textContent;if(!t){toast("번역한 뒤에 눌러 주세요");return}window.__speak(t,dir?"ko-KR":"zh-CN")};acts.appendChild(cp);acts.appendChild(sp);acts.appendChild(big);w.appendChild(acts);
 function run(){clearTimeout(timer);var q=ta.value.trim();var n=++seq;if(!q){out.textContent="";ko.textContent="";py.textContent="";st.textContent="입력하면 바로 번역돼요";return}
 st.textContent="번역 중…";tr(q,dir?"zh-CN":"ko",dir?"ko":"zh-CN").then(function(r){if(n!==seq)return;out.textContent=r.t;py.textContent=r.p;var k=r.p?pyko(r.p):"";ko.textContent=k?"발음 "+k:"";st.textContent=k?"한글 발음은 병음을 옮긴 참고용이에요":""}).catch(function(){if(n!==seq)return;st.textContent="번역하지 못했어요. 인터넷 연결을 확인해 주세요."})}
 ta.oninput=function(){clearTimeout(timer);timer=setTimeout(run,600)};
