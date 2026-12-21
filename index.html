@@ -135,6 +135,11 @@ header.note p{margin-top:10px}
 .hero2 .nm img:first-child{transform:rotate(-8deg);margin-right:2px}
 .hero2 .nm img:last-child{transform:rotate(7deg);margin-left:2px}
 
+/* collapsible cards */
+.card .cbody{display:none}
+.card.open .cbody{display:block}
+.card .tg{margin-top:10px;padding:4px 14px;font-size:13px}
+
 /* note pill: level, with room above nav */
 header.note{padding:4px 18px 14px}
 header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
@@ -265,29 +270,29 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
  },
  {
   "cat": "stay",
-  "desc": "▶ 호텔 이름\n• 璞堤酒店\n\n▶ 주소 (트립닷컴 기준)\n• 辽宁大连中山区勤俭街23号\n• No. 23 Qinjian Street, 중산구, 다롄, 랴오닝",
-  "how": "디디: 위 중국어 주소를 복사해서 목적지에 붙여넣으세요. 고덕지도: \"호텔명\" 버튼을 먼저 눌러 보고, 다른 곳이 나오면 \"주소\" 버튼을 쓰세요. 앱마다 표기가 달라 璞瑅酒店으로 나올 수도 있어요. 안 잡히면 이 화면을 기사님께 보여주세요.",
-  "name": "다롄 푸티 호텔 (璞堤酒店)",
-  "zh": "辽宁大连中山区勤俭街23号",
+  "desc": "▶ 호텔 이름\n• 美豪丽致酒店(大连站中山广场店)\n• MEHOOD LESTIE Hotel (Dalian Station Zhongshan Square)\n\n▶ 주소 (트립닷컴 기준)\n• 辽宁大连中山区解放路8号\n• No. 8 Jiefang Road, 중산구, 다롄, 랴오닝\n\n▶ 체크인 · 체크아웃\n• 체크인 10:00\n• 체크아웃 12:00",
+  "how": "디디: 위 중국어 주소를 복사해서 목적지에 붙여넣으세요. 고덕지도: \"호텔명\" 버튼을 먼저 눌러 보고, 다른 곳이 나오면 \"주소\" 버튼을 쓰세요. 안 잡히면 이 화면을 기사님께 보여주세요.",
+  "name": "메후드 레스티에 호텔 (美豪丽致酒店)",
+  "zh": "辽宁大连中山区解放路8号",
   "id": "stay-00",
-  "q": "璞堤酒店",
+  "q": "美豪丽致酒店 中山广场",
   "ll": [
-   38.92236,
-   121.66246
+   38.9237,
+   121.6433
   ]
  },
  {
   "cat": "stay",
   "name": "공항 → 숙소 (디디)",
   "tag": "도착",
-  "didi": "辽宁大连中山区勤俭街23号",
+  "didi": "辽宁大连中山区解放路8号",
   "desc": "▶ 공항에서 디디 타는 곳까지\n1) 입국 수속과 짐을 찾고 밖으로 나가요\n2) 23번 게이트에서 직진해요\n3) 표지판을 따라가요\n4) 디디 정류장이 나와요\n\n▶ 디디 목적지\n• 아래 검색어를 복사해서 목적지에 붙여넣으세요\n• 안 잡히면 위 숙소 카드의 중국어 주소를 기사님께 보여주세요",
   "how": "디디는 출발 전에 미리 로그인해 두세요.",
   "id": "stay-01"
  },
  {
   "cat": "spot",
-  "desc": "원형 광장을 둘러싼 근대 건축물이 볼거리. 야경 조명이 예뻐요. 한 바퀴 돌며 건물 사진 찍기.\n\n📍 숙소에서 직선 약 1.6km",
+  "desc": "원형 광장을 둘러싼 근대 건축물이 볼거리. 야경 조명이 예뻐요. 한 바퀴 돌며 건물 사진 찍기.\n\n📍 숙소에서 직선 약 240m",
   "didi": "中山广场",
   "how": "시내 중심. 지하철/택시 모두 편해요.",
   "name": "중산광장",
@@ -301,7 +306,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
  },
  {
   "cat": "spot",
-  "desc": "아시아 최대급 대형 광장. 바다와 가깝고 탁 트인 풍경. 1월엔 바람이 매서워요.\n\n📍 숙소에서 직선 약 9.5km",
+  "desc": "아시아 최대급 대형 광장. 바다와 가깝고 탁 트인 풍경. 1월엔 바람이 매서워요.\n\n📍 숙소에서 직선 약 8.2km",
   "didi": "星海广场",
   "how": "택시 추천. 짧게 보고 근처 카페/식당으로.",
   "name": "성해광장",
@@ -315,7 +320,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
  },
  {
   "cat": "spot",
-  "desc": "옛 주택·빌라 풍경이 남은 거리. 카페 사진 찍기 좋아요.\n\n📍 숙소에서 직선 약 2.0km",
+  "desc": "옛 주택·빌라 풍경이 남은 거리. 카페 사진 찍기 좋아요.\n\n📍 숙소에서 직선 약 1.0km",
   "didi": "南山路",
   "how": "카페에서 몸 녹이는 코스로. 도보.",
   "name": "남산로 카페거리",
@@ -329,7 +334,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
  },
  {
   "cat": "spot",
-  "desc": "베네치아풍 수변 상업지구. 겨울엔 곤돌라 체험이 어려울 수 있어요.\n\n📍 숙소에서 직선 약 2.0km",
+  "desc": "베네치아풍 수변 상업지구. 겨울엔 곤돌라 체험이 어려울 수 있어요.\n\n📍 숙소에서 직선 약 3.6km",
   "didi": "东方水城",
   "how": "운영 여부는 딩핑에서 확인.",
   "name": "동방수성 ❓",
@@ -349,7 +354,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
  },
  {
   "cat": "spot",
-  "desc": "옛 거리 콘셉트의 먹거리·상점가. 구경+간식 위주.\n\n📍 숙소에서 직선 약 3.5km (위치 확신 낮음)",
+  "desc": "옛 거리 콘셉트의 먹거리·상점가. 구경+간식 위주.\n\n📍 숙소에서 직선 약 1.9km (위치 확신 낮음)",
   "didi": "东关街历史文化街区",
   "how": "위치는 지도 앱에서 확인.",
   "name": "동관지에 ❓",
@@ -534,7 +539,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "sub": "식사",
   "menu": "火锅(육수에 고기·채소를 데쳐 먹음), 소스 코너",
   "where": "대련 여러 지점. 지도에 잡힌 지점은 감정자구·금주구·고신(高新)구라 시내에서 멀어요. 중산구 가까운 지점은 못 찾았어요.",
-  "dist": "확인 필요 (지도에 잡힌 지점은 숙소에서 직선 약 11km 이상)"
+  "dist": "확인 필요 (지도에 잡힌 지점은 숙소에서 직선 약 10km 이상)"
  },
  {
   "cat": "meal",
@@ -546,7 +551,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "sub": "식사",
   "menu": "海胆水饺(성게 물만두), 奇妙虾球, 原汁鲍鱼, 海胆豆腐煲",
   "where": "성해광장점, 동강점(동방수성 근처)",
-  "dist": "동강점(동방수성 인근) 직선 약 2.0km / 성해광장점 약 9.5km"
+  "dist": "동강점(동방수성 인근) 직선 약 3.6km / 성해광장점 약 8.2km"
  },
  {
   "cat": "meal",
@@ -580,7 +585,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "sub": "식사",
   "menu": "寿喜烧(스키야키, 소고기 전골)",
   "where": "파빌리온 몰(柏威年) 5층",
-  "dist": "숙소에서 직선 약 2.8km (파빌리온 몰 기준)"
+  "dist": "숙소에서 직선 약 1.3km (파빌리온 몰 기준)"
  },
  {
   "cat": "meal",
@@ -588,11 +593,11 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "sub": "식사",
   "name": "해물 먼즈 (海鲜焖子)",
   "zh": "海鲜焖子 · 三鲜焖子",
-  "desc": "고구마 전분으로 만든 쫀득한 덩어리를 큼직하게 썰어 팬에 노릇하게 지져, 참깨장과 마늘즙을 뿌려 먹는 대련 향토 음식이에요. 해물 먼즈(三鲜焖子)는 여기에 해산물을 곁들인 식당 버전으로 알려져 있어요. 길거리에서는 5위안 안팎의 먼즈만 파는 곳도 많아요.\n\n▶ 숙소 근처 (식당 버전)\n• 天天渔港 人民路店 (人民路10号) — 숙소에서 직선 약 1.4km\n• 天天渔港 延安路店 (延安路41号, 본점) — 직선 약 1.7km\n두 곳 모두 후기에서 '老大连三鲜焖子'를 대표 메뉴로 꼽아요. 해산물 요리집이라 1인 식사보다 여럿이 가는 게 좋아요.\n\n▶ 길거리 버전\n孟哥焖子가 5위안대 가성비 먼즈로 알려져 있어요. 지도에는 西安路 근처 黄河路 쪽 매장이 나오고, 서안로 야시장 갈 때 같이 들르기 좋아요(숙소에서 직선 약 6.4km). 현재 영업 여부는 확인하지 못했어요.\n\n▶ 메이투안 검색 방법\n1. 메이투안(美团) 앱을 열고 위치를 숙소 주소로 맞춰요.\n2. 검색창에 '海鲜焖子' 또는 '三鲜焖子'를 입력해요.\n3. 안 나오면 '焖子 大连'으로 검색하고, 정렬을 '距离(거리순)'로 바꿔요.\n4. 가게 이름에 '焖子'가 들어간 곳이나 '天天渔港'을 고르면 돼요.",
+  "desc": "고구마 전분으로 만든 쫀득한 덩어리를 큼직하게 썰어 팬에 노릇하게 지져, 참깨장과 마늘즙을 뿌려 먹는 대련 향토 음식이에요. 해물 먼즈(三鲜焖子)는 여기에 해산물을 곁들인 식당 버전으로 알려져 있어요. 길거리에서는 5위안 안팎의 먼즈만 파는 곳도 많아요.\n\n▶ 숙소 근처 (식당 버전)\n• 天天渔港 人民路店 (人民路10号) — 숙소에서 직선 약 310m\n• 天天渔港 延安路店 (延安路41号, 본점) — 직선 약 870m\n두 곳 모두 후기에서 '老大连三鲜焖子'를 대표 메뉴로 꼽아요. 해산물 요리집이라 1인 식사보다 여럿이 가는 게 좋아요.\n\n▶ 길거리 버전\n孟哥焖子가 5위안대 가성비 먼즈로 알려져 있어요. 지도에는 西安路 근처 黄河路 쪽 매장이 나오고, 서안로 야시장 갈 때 같이 들르기 좋아요(숙소에서 직선 약 4.9km). 현재 영업 여부는 확인하지 못했어요.\n\n▶ 메이투안 검색 방법\n1. 메이투안(美团) 앱을 열고 위치를 숙소 주소로 맞춰요.\n2. 검색창에 '海鲜焖子' 또는 '三鲜焖子'를 입력해요.\n3. 안 나오면 '焖子 大连'으로 검색하고, 정렬을 '距离(거리순)'로 바꿔요.\n4. 가게 이름에 '焖子'가 들어간 곳이나 '天天渔港'을 고르면 돼요.",
   "how": "天天渔港은 디디/고덕지도에서 '天天渔港 人民路'로 검색하세요. 주문할 때는 '我要一份海鲜焖子'(해물 먼즈 하나 주세요)라고 말하거나 화면을 보여주세요. 소스는 참깨장(麻酱)과 마늘즙(蒜汁)이 기본이에요. 포장은 '打包'예요. 영업시간과 지점 현황은 확인하지 못했으니 딩핑에서 확인하세요.",
   "menu": "海鲜焖子 / 三鲜焖子, 참깨장·마늘즙",
   "where": "天天渔港 人民路10号 · 延安路41号 (길거리: 孟哥焖子)",
-  "dist": "天天渔港 人民路店 직선 약 1.4km / 延安路店 약 1.7km"
+  "dist": "天天渔港 人民路店 직선 약 310m / 延安路店 약 870m"
  },
  {
   "id": "meal-13",
@@ -647,7 +652,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
  },
  {
   "cat": "shop",
-  "desc": "대련에서 가장 오래되고 유명한 번화가예요. 백년성(百年城), 마이카러(麦凯乐), 신마트(新玛特) 같은 백화점과 쇼핑몰이 몰려 있어요. 携程 후기 기준 대련역에서 걸어서 10분 정도예요.\n\n📍 숙소에서 직선 약 1.4km",
+  "desc": "대련에서 가장 오래되고 유명한 번화가예요. 백년성(百年城), 마이카러(麦凯乐), 신마트(新玛特) 같은 백화점과 쇼핑몰이 몰려 있어요. 携程 후기 기준 대련역에서 걸어서 10분 정도예요.\n\n📍 숙소에서 직선 약 340m",
   "didi": "青泥洼桥",
   "how": "디디 검색어를 붙여넣어 도착지로 지정하세요. 상권이 넓어서 가려는 백화점 이름으로 다시 찾으면 더 정확해요. 저녁에도 사람이 많아요.",
   "name": "청니와교 상권",
@@ -656,7 +661,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
  },
  {
   "cat": "shop",
-  "desc": "대련 헝룽광장(大连恒隆广场)의 영어 이름이 Olympia 66이에요. 파빌리온 몰보다 더 크다고 해요(제보). 2016년 9월에 문을 연 대형 고급 쇼핑몰이에요. 280개 이상 매장이 입점했다고 소개돼요.\n\n📍 숙소에서 직선 약 4.9km",
+  "desc": "대련 헝룽광장(大连恒隆广场)의 영어 이름이 Olympia 66이에요. 파빌리온 몰보다 더 크다고 해요(제보). 2016년 9월에 문을 연 대형 고급 쇼핑몰이에요. 280개 이상 매장이 입점했다고 소개돼요.\n\n📍 숙소에서 직선 약 3.5km",
   "didi": "大连恒隆广场",
   "how": "디디 검색어를 붙여넣어 지정하세요. 같은 이름의 다른 도시 지점이 안 나오게 '大连'을 꼭 붙이세요.",
   "name": "올림피아66 (대련 헝룽광장)",
@@ -665,7 +670,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
  },
  {
   "cat": "shop",
-  "desc": "인민로(人民路) 일대에 있는 쇼핑 장소로 소개되는 곳들이에요. 우의상성은 백화점, 시대광장은 쇼핑센터예요.\n\n📍 숙소에서 직선: 시대광장 약 1.1km, 우의상성 약 1.5km",
+  "desc": "인민로(人民路) 일대에 있는 쇼핑 장소로 소개되는 곳들이에요. 우의상성은 백화점, 시대광장은 쇼핑센터예요.\n\n📍 숙소에서 직선: 시대광장 약 590m, 우의상성 약 250m",
   "didi": "大连友谊商城",
   "how": "각각 따로 검색하세요. 시대광장은 '大连时代广场'으로 검색하고, 지점과 영업시간은 딩핑에서 확인하세요.",
   "name": "우의상성 · 시대광장",
@@ -674,7 +679,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
  },
  {
   "cat": "shop",
-  "desc": "대련 쇼핑센터 순위에서 1위로 소개된 대형 쇼핑센터예요. 국내외 브랜드 300여 개가 입점했다고 해요.\n\n📍 숙소에서 직선 약 6.6km",
+  "desc": "대련 쇼핑센터 순위에서 1위로 소개된 대형 쇼핑센터예요. 국내외 브랜드 300여 개가 입점했다고 해요.\n\n📍 숙소에서 직선 약 5.0km",
   "didi": "大连罗斯福广场",
   "how": "디디 검색어를 붙여넣어 지정하세요. 정확한 위치는 지도 앱에서 확인하세요.",
   "name": "루스벨트광장",
@@ -683,7 +688,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
  },
  {
   "cat": "shop",
-  "desc": "말레이시아 파빌리온 그룹이 중국에 처음 투자한 중고급 쇼핑몰이에요. 상업 면적 약 13만㎡에 지상 5층·지하 1층 규모이고, 경량 럭셔리와 트렌드 브랜드 중심으로 소개돼요.\n\n▶ 주요 매장 (소개 자료 기준)\n• lululemon\n• Manner Coffee\n• ANITA.N\n• 枕水江南\n• BUKA\n• KINGBABY\n• L肖像\n\n▶ 검색어\n• 지도/디디: 大连柏威年购物中心\n• 딩핑/샤오홍슈: 大连柏威年 / Pavilion 大连\n• 매장 찾기: 브랜드명 + 柏威年 (예: lululemon 大连柏威年)\n\n📍 숙소에서 직선 약 2.8km",
+  "desc": "말레이시아 파빌리온 그룹이 중국에 처음 투자한 중고급 쇼핑몰이에요. 상업 면적 약 13만㎡에 지상 5층·지하 1층 규모이고, 경량 럭셔리와 트렌드 브랜드 중심으로 소개돼요.\n\n▶ 주요 매장 (소개 자료 기준)\n• lululemon\n• Manner Coffee\n• ANITA.N\n• 枕水江南\n• BUKA\n• KINGBABY\n• L肖像\n\n▶ 검색어\n• 지도/디디: 大连柏威年购物中心\n• 딩핑/샤오홍슈: 大连柏威年 / Pavilion 大连\n• 매장 찾기: 브랜드명 + 柏威年 (예: lululemon 大连柏威年)\n\n📍 숙소에서 직선 약 1.3km",
   "didi": "大连柏威年购物中心",
   "how": "디디 검색어를 복사해서 도착지로 지정하세요. 자료마다 주소가 달라요(大公街9-6号 또는 中山路129号). 지도 앱에서 柏威年으로 먼저 위치를 확인하세요. 층별 매장 배치와 영업시간, 현재 입점 여부는 확인하지 못했어요. 딩핑에서 확인하세요.",
   "name": "파빌리온 몰 (Pavilion)",
@@ -720,7 +725,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "tag": "🌙 저녁~밤",
   "zh": "西安路",
   "didi": "西安路",
-  "desc": "사허커우구의 대형 상권. 길거리 음식과 쇼핑을 한곳에서 해결할 수 있어요. 대형 쇼핑센터 중앙대도(中央大道)가 있고, 지하철 1·2호선이 만나는 곳 근처예요.\n\n▶ 속눈썹 따거\n서안로에서 찾아가는 곳이에요. 정확한 가게 이름·메뉴·가격·영업시간은 검색으로 확인하지 못했어요.\n\n▶ 찾아가는 꿀팁\n고덕지도에서 `名创优品(辽宁大连中央大道店)` 같은 미니소 매장을 먼저 검색해 찾아가는 방식이에요.\n\n📍 숙소에서 직선 약 6.7km (서안로 상권 중심 기준)\n\n▶ 참고\n• 실내 야시장이라 겨울에도 추위를 덜 타요. 야외인 교통대 야시장보다 1월엔 이쪽이 편해요.",
+  "desc": "사허커우구의 대형 상권. 길거리 음식과 쇼핑을 한곳에서 해결할 수 있어요. 대형 쇼핑센터 중앙대도(中央大道)가 있고, 지하철 1·2호선이 만나는 곳 근처예요.\n\n▶ 속눈썹 따거\n서안로에서 찾아가는 곳이에요. 정확한 가게 이름·메뉴·가격·영업시간은 검색으로 확인하지 못했어요.\n\n▶ 찾아가는 꿀팁\n고덕지도에서 `名创优品(辽宁大连中央大道店)` 같은 미니소 매장을 먼저 검색해 찾아가는 방식이에요.\n\n📍 숙소에서 직선 약 5.1km (서안로 상권 중심 기준)\n\n▶ 참고\n• 실내 야시장이라 겨울에도 추위를 덜 타요. 야외인 교통대 야시장보다 1월엔 이쪽이 편해요.",
   "how": "지하철 편함. 저녁 식사를 여기서 해결하는 동선. 고덕지도에서 名创优品(辽宁大连中央大道店)을 먼저 검색해 그 앞까지 가세요. 그다음 속눈썹 따거를 찾으면 돼요."
  },
  {
@@ -1040,7 +1045,7 @@ header.note p{transform:none;margin:10px 0 0;position:relative;z-index:0}
   "id": "tips-05",
   "cat": "tips",
   "name": "숙소 거리 안내",
-  "desc": "각 장소의 '숙소에서 직선 거리'는 숙소 주소(港湾街20号)의 구글 지도 좌표에서 잰 대략값이에요. 실제 도보·택시 경로는 더 길 수 있으니 고덕지도로 확인하세요."
+  "desc": "각 장소의 '숙소에서 직선 거리'는 새 숙소(메후드 레스티에, 解放路8号)의 구글 지도 좌표에서 잰 대략값이에요. 실제 도보·택시 경로는 더 길 수 있으니 고덕지도로 확인하세요."
  }
 ]
 </script>
@@ -1072,7 +1077,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 function tabs(){var t=document.getElementById("tabs");t.textContent="";CATS.forEach(function(c){var n=items.filter(function(i){return i.cat===c[0]});var d=n.filter(function(i){return saved[i.id]}).length;
 var b=el("button","",c[1]+(NOCHK[c[0]]?"":" "+d+"/"+n.length));b.setAttribute("role","tab");b.setAttribute("aria-selected",c[0]===cur);b.onclick=function(){cur=c[0];history.replaceState(null,"","#"+cur);render();scrollTo(0,0)};t.appendChild(b)})}
 function amap(k,c){return "https://uri.amap.com/search?keyword="+encodeURIComponent(k)+"&city="+encodeURIComponent(c)+"&src=dalian-guide&callnative=1"}
-function card(it){var c=el("div","card"+(saved[it.id]&&!NOCHK[cur]?" done":""));var top=el("div","top");
+function cardFull(it){var c=el("div","card"+(saved[it.id]&&!NOCHK[cur]?" done":""));var top=el("div","top");
 if(!NOCHK[cur]){var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!saved[it.id];cb.setAttribute("aria-label",it.name+" 체크");
 cb.onchange=function(){saved[it.id]=cb.checked;c.classList.toggle("done",cb.checked);save();tabs()};top.appendChild(cb)}
 var nm=el("div");var n1=el("div","name",it.name);if(it.tag)n1.appendChild(el("span","tag",it.tag));nm.appendChild(n1);
@@ -1092,6 +1097,8 @@ if(COSTLBL[it.cat]){var cr=el("div","cost");cr.appendChild(el("span","tag",COSTL
 function upd(){costs[it.id]={v:inp.value,c:cs.value};saveCost();updTotal()}
 inp.oninput=upd;cs.onchange=upd;cr.appendChild(inp);cr.appendChild(cs);c.appendChild(cr)}
 return c}
+var OPEN={};
+function card(it){var c=cardFull(it);var kids=Array.prototype.slice.call(c.children);if(kids.length<2)return c;var bd=el("div","cbody");kids.slice(1).forEach(function(k){bd.appendChild(k)});var tg=el("button","btn tg","");tg.type="button";function sync(){var o=!!OPEN[it.id];c.classList.toggle("open",o);tg.textContent=o?"접기 ▴":"더보기 ▾";tg.setAttribute("aria-expanded",o?"true":"false")}tg.onclick=function(){OPEN[it.id]=!OPEN[it.id];sync()};sync();c.appendChild(tg);c.appendChild(bd);return c}
 function renderTrans(L){var bar=el("div","bar","택시·교통비 기록");var tt=el("span","","");tt.id="tot";bar.appendChild(tt);L.appendChild(bar);var gd=el("div","grand","");gd.id="grand";L.appendChild(gd);
 var f=el("div","card");f.appendChild(el("div","name","새 교통비 추가"));var row=el("div","cost");
 var memo=document.createElement("input");memo.type="text";memo.className="memo";memo.placeholder="메모 (예: 공항→호텔 택시)";memo.setAttribute("aria-label","메모");
